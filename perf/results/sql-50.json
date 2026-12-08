@@ -1,0 +1,12 @@
+{
+  "variant": "sql",
+  "users": 50,
+  "samples": 202788,
+  "avg_ms": 14.18,
+  "p95_ms": 30,
+  "qps": 3380.31,
+  "errors": 0,
+  "sql": 405576,
+  "error_reasons": {},
+  "success_qps": 3380.31
+}

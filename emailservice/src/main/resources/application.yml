@@ -1,0 +1,11 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: emailservice
+  rabbitmq:
+    host: localhost
+    port: ${RABBIT_PORT:5672}
+    username: guest
+    password: guest

@@ -1,0 +1,16 @@
+{
+  "variant": "redis",
+  "users": 100,
+  "samples": 345358,
+  "avg_ms": 16.66,
+  "p95_ms": 32,
+  "qps": 5728.95,
+  "errors": 0,
+  "sql": 345358,
+  "cache": {
+    "hit": 345358,
+    "miss": 0
+  },
+  "error_reasons": {},
+  "success_qps": 5728.95
+}

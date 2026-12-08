@@ -1,0 +1,28 @@
+server:
+  port: 8082
+
+spring:
+  application:
+    name: deliveryco-service
+  datasource:
+    url: ${DELIVERY_DB_URL:jdbc:h2:file:./data/delivery}
+    driver-class-name: org.h2.Driver
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+  rabbitmq:
+    host: localhost
+    port: ${RABBIT_PORT:5672}
+    publisher-confirm-type: correlated
+    publisher-returns: true
+    template:
+      mandatory: true
+    username: guest
+    password: guest
+
+# Spec Assumptions: "~5 seconds per stage, adjustable" / "~5% probability
+# the package is lost, adjustable".
+simulation:
+  stage-delay-seconds: ${DELIVERY_STAGE_DELAY_SECONDS:5}
+  loss-probability: ${DELIVERY_LOSS_PROBABILITY:0.05}

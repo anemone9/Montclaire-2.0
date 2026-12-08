@@ -1,0 +1,51 @@
+ id |  status   | stock_status | total_amount 
+----+-----------+--------------+--------------
+  1 | DELIVERED | FINALISED    |      1300.00
+  2 | REFUNDED  | RESTORED     |      1200.00
+(2 rows)
+
+ order_id | amount  |  status   
+----------+---------+-----------
+        1 | 1300.00 | SUCCEEDED
+        2 | 1200.00 | REFUNDED
+(2 rows)
+
+ order_id |  status   
+----------+-----------
+        1 | DELIVERED
+        2 | LOST
+(2 rows)
+
+ order_id | phase | attempts | last_error 
+----------+-------+----------+------------
+        1 | DONE  |        3 | 
+        2 | DONE  |        3 | 
+(2 rows)
+
+ order_id |              message_id              
+----------+--------------------------------------
+        1 | 077eb7fa-4296-3483-8e6e-a25d49c25d41
+        1 | 360f3d23-4e91-38f5-afcd-d5a8fab0700d
+        1 | 3064551d-55ac-3b2d-b050-a6f7ea7586c2
+        1 | 88afe9e4-6104-3d26-b3f0-a70aac7ab058
+        2 | d579cd33-96ec-3d2d-a64f-9e05215d7256
+(5 rows)
+
+     name     | warehouse_id | quantity_on_hand | quantity_reserved 
+--------------+--------------+------------------+-------------------
+ The Meridian |            1 |                3 |                 0
+ The Meridian |            2 |                2 |                 0
+(2 rows)
+
+ total_on_hand | total_reserved 
+---------------+----------------
+            50 |              0
+(1 row)
+
+     event_key     |                         subject                         | published 
+-------------------+---------------------------------------------------------+-----------
+ order:2:cancelled | Order cancelled                                         | t
+ order:2:lost      | Your order was lost and refund will be executed shortly | t
+ order:2:refund    | Refund completed                                        | t
+(3 rows)
+

@@ -1,0 +1,16 @@
+{
+  "variant": "sql",
+  "users": 500,
+  "samples": 231663,
+  "avg_ms": 124.63,
+  "p95_ms": 213,
+  "qps": 3782.5,
+  "errors": 23754,
+  "sql": 415822,
+  "error_reasons": {
+    "Non HTTP response message: Connection reset": 17433,
+    "Service Unavailable": 13,
+    "Non HTTP response message: 127.0.0.1:28080 failed to respond": 6308
+  },
+  "success_qps": 3394.65
+}

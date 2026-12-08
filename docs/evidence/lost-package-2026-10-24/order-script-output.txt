@@ -1,0 +1,33 @@
+Created order 2; amount=1200.0; warehouses=1
+PASS happy: one debit, one delivery, finalised stock.
+{
+  "order": {
+    "id": 2,
+    "status": "DISPATCHED",
+    "stockStatus": "FINALISED",
+    "totalAmount": 1200.0,
+    "deliveryAddress": "1 Demo Street, Sydney NSW",
+    "createdAt": "2026-10-24T12:35:16.021925Z",
+    "allocations": [
+      {
+        "productId": 1,
+        "productName": "The Meridian",
+        "warehouseId": 1,
+        "quantity": 1
+      }
+    ],
+    "deliveryStatus": null
+  },
+  "processing": {
+    "orderId": 2,
+    "task": {
+      "orderId": 2,
+      "phase": "DONE",
+      "attempts": 2,
+      "nextAttemptAt": "2026-10-24T12:35:19.573987Z",
+      "leaseUntil": null,
+      "lastError": null
+    },
+    "paymentStatus": "SUCCEEDED"
+  }
+}

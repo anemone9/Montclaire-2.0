@@ -1,0 +1,45 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Syne", sans-serif;
+  --font-sans: "DM Sans", system-ui, sans-serif;
+  --font-mono: "Martian Mono", monospace;
+  /* Accent serif — used sparingly (the hero tagline), not part of the
+     main 2-font system. */
+  --font-serif: "EB Garamond", serif;
+
+  --color-paper: #fafaf7;
+  --color-surface: #f1ede5;
+  --color-ink: #1c1b19;
+  --color-ink-dim: #6b655c;
+  --color-steel: #9a968f;
+  --color-brass: #a07e49;
+  --color-brass-soft: #f1e6d3;
+
+  --color-paper-dark: #141210;
+  --color-surface-dark: #1d1a17;
+  --color-ink-dark: #f4f1ea;
+  --color-ink-dim-dark: #a69f93;
+  --color-brass-dark: #cba36c;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background: var(--color-paper);
+  color: var(--color-ink);
+  font-family: var(--font-sans);
+}
+
+/* Hero marquee — plain CSS so hover can pause it via animation-play-state
+   (framer-motion's declarative repeat loop has no clean pause/resume). */
+@keyframes marquee-scroll {
+  from {
+    transform: translateX(0%);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}

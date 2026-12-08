@@ -1,0 +1,136 @@
+{
+  "uid": "montclaire-store",
+  "title": "Montclaire Store",
+  "schemaVersion": 40,
+  "time": {
+    "from": "now-15m",
+    "to": "now"
+  },
+  "refresh": "5s",
+  "panels": [
+    {
+      "id": 1,
+      "type": "timeseries",
+      "title": "商品列表每秒请求数",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "montclaire-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(http_server_requests_seconds_count{uri=\"/api/products\"}[1m]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "montclaire-prom"
+          }
+        }
+      ]
+    },
+    {
+      "id": 2,
+      "type": "timeseries",
+      "title": "缓存命中率",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "montclaire-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 0,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "percentunit"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(montclaire_cache_reads_total{result=\"hit\"}[1m])) / sum(rate(montclaire_cache_reads_total{result=~\"hit|miss|fallback\"}[1m]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "montclaire-prom"
+          }
+        }
+      ]
+    },
+    {
+      "id": 3,
+      "type": "timeseries",
+      "title": "HTTP 429 每秒速率",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "montclaire-prom"
+      },
+      "gridPos": {
+        "x": 0,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "reqps"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(rate(http_server_requests_seconds_count{status=\"429\"}[1m]))",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "montclaire-prom"
+          }
+        }
+      ]
+    },
+    {
+      "id": 4,
+      "type": "timeseries",
+      "title": "数据库活动连接数",
+      "datasource": {
+        "type": "prometheus",
+        "uid": "montclaire-prom"
+      },
+      "gridPos": {
+        "x": 12,
+        "y": 8,
+        "w": 12,
+        "h": 8
+      },
+      "fieldConfig": {
+        "defaults": {
+          "unit": "short"
+        },
+        "overrides": []
+      },
+      "targets": [
+        {
+          "refId": "A",
+          "expr": "sum(hikaricp_connections_active)",
+          "datasource": {
+            "type": "prometheus",
+            "uid": "montclaire-prom"
+          }
+        }
+      ]
+    }
+  ]
+}

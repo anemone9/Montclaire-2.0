@@ -1,0 +1,46 @@
+Created order 1; amount=1300.0; warehouses=1
+PASS outage: payment pending, stock reserved, balance unchanged.
+{
+  "orderId": 1,
+  "task": {
+    "orderId": 1,
+    "phase": "PAYMENT",
+    "attempts": 1,
+    "nextAttemptAt": "2026-10-24T12:33:44.628829Z",
+    "leaseUntil": null,
+    "lastError": "503 : \"{\"timestamp\":\"2026-10-24T12:33:42.616+00:00\",\"status\":503,\"error\":\"Service Unavailable\",\"path\":\"/transfer\"}\""
+  },
+  "paymentStatus": "PENDING"
+}
+PASS bank-outage: one debit, one delivery, finalised stock.
+{
+  "order": {
+    "id": 1,
+    "status": "DISPATCHED",
+    "stockStatus": "FINALISED",
+    "totalAmount": 1300.0,
+    "deliveryAddress": "1 Demo Street, Sydney NSW",
+    "createdAt": "2026-10-24T12:33:41.900569Z",
+    "allocations": [
+      {
+        "productId": 2,
+        "productName": "The Summit",
+        "warehouseId": 1,
+        "quantity": 1
+      }
+    ],
+    "deliveryStatus": null
+  },
+  "processing": {
+    "orderId": 1,
+    "task": {
+      "orderId": 1,
+      "phase": "DONE",
+      "attempts": 3,
+      "nextAttemptAt": "2026-10-24T12:33:47.851630Z",
+      "leaseUntil": null,
+      "lastError": null
+    },
+    "paymentStatus": "SUCCEEDED"
+  }
+}

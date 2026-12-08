@@ -1,0 +1,14 @@
+{
+  "variant": "original",
+  "users": 500,
+  "samples": 87649,
+  "avg_ms": 329.04,
+  "p95_ms": 401,
+  "qps": 1453.52,
+  "errors": 6,
+  "sql": 876430,
+  "error_reasons": {
+    "Non HTTP response message: Connection reset": 6
+  },
+  "success_qps": 1453.42
+}
