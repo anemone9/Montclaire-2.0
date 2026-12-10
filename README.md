@@ -6,7 +6,6 @@ Java 后端个人改造项目，基于 COMP5348 小组作业 Montclaire Online S
 
 - [性能报告、环境与复现步骤](perf/REPORT.md)
 - [功能验收记录](docs/验证记录.md)
-- [个人贡献与简历文案](docs/个人贡献与简历.md)
 - [课程原版说明及团队分工](docs/course/README-original.md)
 
 ## 后端结构

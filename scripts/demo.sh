@@ -1,7 +1,5 @@
 #!/usr/bin/env bash
-# One short command per demo beat -- see docs/demo-script.md for the full
-# narration. Nothing here is new logic; it's just the exact commands from
-# that doc, wrapped so you don't have to type/remember them live.
+# Run individual steps of the local store demo.
 set -euo pipefail
 project_dir=$(cd "$(dirname "$0")/.." && pwd)
 cd "$project_dir"
